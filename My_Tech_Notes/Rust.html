@@ -20,7 +20,7 @@
 <body>
 
 <h1>. 00 Rust Book</h1>
-<a target="_blank" href="https://doc.rust-lang.org/stable/book/">The Rust Programming Language - book</a>: read up to section 15.6
+<a target="_blank" href="https://doc.rust-lang.org/stable/book/">The Rust Programming Language - book</a>: read up to section (chapter 18.3).
 <p/>
 
 
@@ -44,7 +44,7 @@
   <li> Embedded:
       <ul>
         <li> <a target="_blank" href="https://docs.espressif.com/projects/rust/book/introduction/hardware-overview.html">The Rust on ESP Book</a> <br>
-         <a target="_blank" href="https://docs.espressif.com/projects/rust/book/">The Rust on Rust on ESP</a> 
+         <a target="_blank" href="https://docs.espressif.com/projects/rust/book/">The Rust on ESP</a> 
         
         </li>      
         <li><a target="_blank" href="https://github.com/rust-embedded/awesome-embedded-rust">Awsome Embedded Rust</a></li>
@@ -227,6 +227,10 @@ source "$HOME/.cargo/env"
 </div>
 <p/>
 <hr>
+
+
+
+
 
 <h1>. Learn Rust Programming, C.Matzinger, BPB Online, 2022, 288 pages.</h1>
 (Up to page 45).
@@ -2429,6 +2433,27 @@ rustfmt is the automatic formatter tool:
 </div>
 
 <hr>
+
+<!-- ******************************************************************************************* -->
+<h1>. Asynchronous Programming in Rust (new)</h1>
+From The Rust Book, chapter 17.<br>
+
+<ul>
+<li><code>Future</code>: a value that will become ready at some point in the future: any type that implements the <b><div class="source_code">Future</div></b> trait </li>
+<li><code>async</code> : keyword applied to blocks or functions that can be interrupted and resumed</li>
+<li><code>await</code> : keyword to <i>await a future</i> . Any point where you await a future in an async block is a spot where the function can be paused and resumed </li>
+</ul>
+<p>
+The Rust compiler compiles code with async and await into code that uses the Future trait.
+</p>
+
+Rust compiles a block into an anonymous data type that implements the Future trait.<br>
+Rust compiles an async function into a non-async function whose body is an async block. So the function body becomes a data type that implements the Future trait. <br>
+<p>
+So, an <code>async fn</code> is compiled into a function that returns a future of the return type.
+The <code>async fn</code> body is an <code>async move</code> block. <br>
+
+
 
 <!-- ******************************************************************************************* -->
 
