@@ -2478,7 +2478,42 @@ The <code>async fn</code> body is an <code>async move</code> block. <br>
 
 <!-- ******************************************************************************************* -->
 
-<h1>. Embedded</h1>
+<h1>. Embedded Rust</h1>
+
+<h2>.. Embedded: Introduction to Embedded Systems with Rust.</h2>
+LinkedIn Learning Course. Senyo Simpson<br>
+
+
+<h3>... Embedded: Introduction</h3>
+
+<ul>
+<li>Bare Metal: no operating system, software interacts with the hardware directly</li>
+<li>Hosted Environment has an operating system or something similar to an OS.  Popular one are FreeRTOS and embedded Linux</li>
+</ul>
+
+<h4>... Embedded: Introduction.  Setting the environment</h4>
+
+In WSL:
+<pre>
+sudo apt install qemu-system-arm
+rustup target add thumbv7m-none-eabi # Installs the ARMv7-M architecture support, e.g. Cortex-M3
+</pre>
+
+The rust-toolchain.toml fil settings take the precedence over the default toolchain.
+
+<h4>... Embedded: Introduction.  Writing your first program: using no_std</h4>
+The microcontroller has no OS.  std expects an operating system, we cannot use it.  Example reading and writing a file requires an OS.<br>
+Ryst offers the Core crate.  It is the subset of the std library that is platform agnostic  , thus no_std.
+
+At the top of the main.rs, remove the main and add :
+
+<pre>
+#![no_std]
+#![no_main]
+</pre>
+
+The main also makes assumptions about the environment, so remove it: no main.
+
 <h2>.. Embedded: Installation</h2>
 <h3>... Embedded: Rust terminology </h3>
 <ul>
