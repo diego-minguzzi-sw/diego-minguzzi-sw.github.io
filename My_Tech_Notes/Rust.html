@@ -2481,6 +2481,54 @@ The <code>async fn</code> body is an <code>async move</code> block. <br>
 
 <h1>. Embedded Rust</h1>
 
+<h2>.. Embedded: Embedonomicon: Notes from the EMBEDONOMICON book : read up to the section: 1</h2>
+<p>
+<a target="_blank" href="https://docs.rust-embedded.org/embedonomicon">The Embedonomicon</a>
+</p>
+
+Setup the environment:  
+<div class="source_code">
+<pre>
+rustup default stable
+
+rustup target add thumbv7m-none-eabi
+rustup component add llvm-tools
+</pre>
+</div>
+
+<h3>... Embedded: Embedonomicon - the smallest no_std program </h3>
+no_std : the crate will link to the core, instead of to std.<br> 
+The <b>core</b> crate is a subset of the <b>std</b> that makes no assumptions about the system the program will run on.<br>
+A no_std application can be: 
+<ul>
+<li> the kernel of an OS </li>
+<li> firmware </li>
+<li> a bootloader </li>  
+</ul>
+
+
+<div class="source_code">
+<pre>
+cargo new --edition 2024 --bin --name no_std_app 00_no_std_app  # Creates the application.  
+</pre>
+</div>
+
+On top of the fc main(), add the attributes: 
+<ul> 
+<li>no_std : links to core rather than std</li>
+<li>no_main : the program does not use main as the entry point  </li>
+</ul>
+
+<h3>... Embedded: Embedonomicon - Memory Layout</h3>
+In Cortex-M there must be a vector table at the start of the code memory region.<br>
+The first position is the initial SP value, the second is Reset handler.<br>
+Linked scripts configure sections.<br>
+A section is a collection of symbols in contiguous memory<br> 
+Symbols can be data or instructions 
+
+
+<!-- ******************************************************************************************* -->
+
 <h2>.. Embedded: Introduction to Embedded Systems with Rust.</h2>
 LinkedIn Learning Course. Senyo Simpson<br>
 

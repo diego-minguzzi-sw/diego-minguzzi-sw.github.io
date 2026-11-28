@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.1">
+<title>Cyber Resilience Act - Notes</title>
+
+<style>
+/* =========================================================
+   RESET
+   ========================================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  background: #f5f7fa;
+  color: #1f2937;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   PAGE LAYOUT
+   ========================================================= */
+.page {
+  width: 100%;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+.content {
+  width: 100%;
+  max-width: 2000px;
+  margin: 0 auto;
+  padding: 10px clamp(20px, 5vw, 20px);
+
+  /* Numbering hierarchy */
+  counter-reset: h1;
+}
+
+/* =========================================================
+   TYPOGRAPHY
+   ========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  line-height: 1.2;
+  color: #111827;
+}
+
+/* ---------- H1 ---------- */
+h1 {
+  counter-increment: h1;
+  counter-reset: h2;
+
+  margin-top: 10px;
+  margin-bottom: 5px;
+
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  color: #374151;
+}
+
+h1:first-child {
+  margin-top: 0;
+}
+
+h1::before {
+  content: counter(h1) ": ";
+  color: #6b7280;
+  font-weight: 700;
+}
+
+/* ---------- H2 ---------- */
+h2 {
+  counter-increment: h2;
+  counter-reset: h3;
+
+  margin-top: 9px;
+  margin-bottom: 5px;
+
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: #374151;
+}
+
+h2::before {
+  content: counter(h1) "." counter(h2) ": ";
+  color: #6b7280;
+  font-weight: 600;
+}
+
+/* ---------- H3 ---------- */
+h3 {
+  counter-increment: h3;
+  counter-reset: h4;
+
+  margin-top: 8px;
+  margin-bottom: 5px;
+
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+h3::before {
+  content:
+    counter(h1) "."
+    counter(h2) "."
+    counter(h3) ": ";
+}
+
+/* ---------- H4 ---------- */
+h4 {
+  counter-increment: h4;
+  counter-reset: h5;
+
+  margin-top: 8px;
+  margin-bottom: 5px;
+
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+h4::before {
+  content:
+    counter(h1) "."
+    counter(h2) "."
+    counter(h3) "."
+    counter(h4) ": ";
+  color: #6b7280;
+}
+
+/* ---------- H5 ---------- */
+h5 {
+  counter-increment: h5;
+
+  margin-top: 6px;
+  margin-bottom: 5px;
+
+  font-size: 1rem;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+h5::before {
+  content:
+    counter(h1) "."
+    counter(h2) "."
+    counter(h3) "."
+    counter(h4) "."
+    counter(h5) ": ";
+  color: #6b7280;
+}
+
+/* =========================================================
+   PARAGRAPHS & LISTS
+   ========================================================= */
+p {
+  max-width: 900px;
+  margin-bottom: 18px;
+  font-size: 1.05rem;
+  color: #4b5563;
+}
+
+ul,
+ol {
+  max-width: 900px;
+  margin: 0 0 24px 24px;
+  color: #4b5563;
+}
+
+li {
+  margin-bottom: 2px;
+}
+
+/* =========================================================
+   LINKS
+   ========================================================= */
+a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   CODE
+   ========================================================= */
+code {
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: #d1d5db;
+  color: #111827;
+  border: 1px solid #4b5563;
+  font-family:
+    "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    monospace;
+  font-size: 0.9em;
+}
+
+.inline-code {
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: #c0c0c0;
+  color: #171e29;
+  font-family:
+    "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    monospace;
+  font-size: 0.9em;
+}
+
+pre {
+  width: 100%;
+  overflow-x: auto;
+  margin: 28px 0;
+  padding: 24px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #111827;
+  color: #e5e7eb;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+pre code {
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+/* =========================================================
+   BLOCKQUOTES
+   ========================================================= */
+blockquote {
+  max-width: 900px;
+  margin: 30px 0;
+  padding: 20px 24px;
+  border-left: 4px solid #2563eb;
+  border-radius: 0 8px 8px 0;
+  background: #eff6ff;
+  color: #374151;
+  font-style: italic;
+}
+
+/* =========================================================
+   TABLES
+   ========================================================= */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin: 30px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+th,
+td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+  background: #f8fafc;
+  color: #111827;
+  font-weight: 650;
+}
+
+tr:hover td {
+  background: #f8fafc;
+}
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+.card {
+  width: 100%;
+  margin: 30px 0;
+  padding: 28px;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.04),
+    0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+/* =========================================================
+   HORIZONTAL RULE
+   ========================================================= */
+hr {
+  margin: 10px 0;
+  border: 0;
+  border-top: 1px solid #0000ff;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 768px) {
+  .content {
+    padding: 40px 20px;
+  }
+
+  h1 {
+    margin-top: 30px;
+  }
+
+  h2 {
+    margin-top: 20px;
+  }
+
+  h3 {
+    margin-top: 10px;
+  }
+
+  p {
+    font-size: 1rem;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
+
+/* =========================================================
+   PRINT
+   ========================================================= */
+@media print {
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .content {
+    max-width: none;
+    padding: 0;
+  }
+
+  h1 {
+    break-before: page;
+  }
+
+  h1:first-child {
+    break-before: auto;
+  }
+
+  .card {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+}
+
+/* Inline code */
+code,
+.inline-code {
+  display: inline-block;
+  padding: 2px 6px;
+  border: 1px solid #9ca3af;    /* thin gray border */
+  border-radius: 4px;
+  background-color: #e5e7eb;    /* light gray background */
+  color: #111827;
+  font-family:
+    "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    "Courier New",
+    monospace;
+  font-size: 0.92em;
+  line-height: 1.4;
+}
+
+</style>
+</head>
+
+<body>
+<main class="page">
+<div class="content">
+
+
+
+<h1>Navigating the EU Cyber Resilience Act - LL Course</h1>
+J.Nicole Dove<br>
+
+<h2>Introduction</h2>
+The surface area for cyberattacks expands <br>
+EU CRA:
+<ul>
+<li>Proposed in 2022</li>
+<li>Prevention of incedents</li>
+<li>The act shifts responsability for cybersecurity to the creators and suppliers  of digital products and services, not just the end users</li>
+</ul>
+
+Key objectives
+<ul>
+<li>Increase product security: the product must be secure by design,   
+   security considerations must be integrated in product development process from the beginning: including HW, SW, etc.</li>
+<li>Transparency and accountability</li>   
+<li>Protect EU Citizens</li>
+</ul>
+
+<h3>Eliminating Legislative patchwork</h3>
+2016: NIS directive<br> 
+2018: GDPR<br>
+2019: The Cybersecurity Act<br>
+The EU Cyber Resilience Act:  
+<ul>
+<li>mandatry security requirements, for digital services, products and processes, IOT and software.  They are enforced in all member states, they are not volontary</li>
+<li>Lifecycle approach:  address cybersecurity from design and development, monitor and disposal</li>
+<li>Transparency and accountability: companies must do risk assessment 
+ </li>
+<li>Overall supply chain security</li>
+</ul>
+
+The EU CRA will become  mandatory in 2027.
+
+
+<h3>How consumers benefit from cyber resilience</h3>
+
+<ul> 
+<li>Safer products </li> 
+<li>Improved transparency for producers.  Producers must keep their consumers informed about their products security features .  A product will have a certificate or label to certify whether it meets security standards</li> 
+<li>Increased protection </li> 
+
+</ul>
+
+<h3>How the act impacts business</h3>
+All companies must determine if their products are in scope.  All digital products and services sold in the EU: SW , HW , and IOT devices .<br>
+If a team has determined that their product is in scope, they have to operationalize compliance: 
+<ul>
+  <li>Legal and compliance: what documentation is needed? <br> 
+      Also, conduct regular assessments. </li>
+  <li>Security plays a big role: security operation must strenghten incident response plans . <br>
+      Employees must be trained : refresh awareness programs. <br>
+      Extend the program to third parties: vendors, for example. (Procurement) </li>
+  <li>Engineering  and design: modeling exercises, risk assessments and code reviews</li>
+</ul>
+
+<hr>
+
+<h2>Products in Scope</h2>
+<h3>Endpoints</h3>
+<b>Endpoints</B> are devices people use to connect to networks, like laptops, smartphones, tablets, or IoT gadgets. (Connected client devices). They are always connected , so they are easy targets for hackers.<br>
+Endpoints are gateways to larger systems, so they provide attackers a path to access sensitive data and systems.<br>
+If an endpoint is compromised, it can lead to lateral move of attackers into an organization system.<br>
+</p>
+
+
+<h3>Software</h3>
+SW is a critical in scope product under the EU CRA.<br> 
+SW  power all connected devices.<br>
+SW in scope under the EU CRA: 
+<ul>
+  <li>Operating Systems  </li>
+  <li>Appliations: messaging applications, streaming services, fitness trackers.</li>
+  <li>Enterprise software:</li>  
+  <li>Embedded software</li>
+  <li>Security software</li>
+</ul>
+
+Hackers exploit software vulnerabilities.<br>
+<b>Supply chains.</b> Third parties and vendors: if a attacker compromises the code of a third party software that is used by multiple customers, and they all update their software with the compromised code, it leads to widespread attack.<br>
+It is important for users to be sure that the most recent version of software is being used.<br>
+Applying software updates and patches is one of the best ways to address vulnerabiities, but software updates are also critical because updates can be compromised.<br> 
+
+<h3>Hardware</h3>
+HW products with digital elements that are on the EU market.<br>  
+Under the EU CRA also fall:    
+<ul>
+  <li>Networking equipment: 
+    <ul>
+    <li>routers, modems and switches   </li>
+    <li>Wifi access points</li>
+    <li>Network security devices: firewalls and VPN appliances</li>
+    </ul>
+  </li>
+  <li>Industrial and Critical Infrastrcture HW: IoT enabled machinery and sensors, <br>
+      connected medical devices </li>
+  <li>Embedded systems and automotive hardware: in general , embedded systems in transportation </li>
+</ul>
+
+<p>
+Example of attacks: the Mirai botnet, it attacher ssh and telnet using a list of default passwords.
+</p>
+
+<hr>
+
+<h2>Components of the EU CRA</h2>
+
+<h3>Planning, due diligence and design</h3>
+Best practices for planning and design stages:
+<ul>
+<li>Conduct risk assessments: a core requirement is that: <i>producers must assess and unserstand the cyber risk associated with their products</i>.  <br> 
+    The best way to do it is by a risk assessment at the planning stage and it  will continue during development</li>
+<li>Define your security objectives</li>
+<li>Secure by design principles:</li>
+<li>Select components with strong cybersecurity capabilities: </li>
+
+</ul>
+
+<h4>Risk assessment</h4>
+Threat modeling: 
+<ul>
+<li>Identify attacks and vulnerabilities</li> 
+<li>Analyze how the product interacts with their users </li>
+<li>There are frameworks, called MITRE or STRIDE </li>  
+</ul>
+
+In threat modeling you evaluate : 
+<ul>
+<li>The impact of exploitations</li>
+<li>The likelihood</li>
+<li>the environment</li>  
+</ul>
+
+
+
+The output of the security assessment is a cybersecurity risk profile:  this document must be preserved, as required by the EU-CRA.<br>
+
+Define the cyber security objectives early.<br>
+When definin the cyber security objectives, include three elements:
+<ul>
+<li>CIA triangle: Maintain confidentiality, integrity and availability</li>
+<li>Ensure only authorized access</li> 
+<li>Ongoing vulnerability management</li>
+</ul>
+
+
+<h4>Secure by Design best prectices</h4>
+
+<ul>
+<li>Principle of least priviledge: components are granted the least amount of priviledge needed to perform their tasks</li>
+<li>Defense in depth: multiple layers of security</li>
+<li>Manufacturers are responsible for the security of components and third party SW</li>
+</ul>
+
+See the course:<i> demistifying advanced and complex security topics.</i><br>
+
+<p>
+When using open source components, make sure they are not obscure or abandoned.
+</p>
+
+<h3>Development, building and testing</h3>
+<ul>
+<li>Secure coding: coding guidelines like OWASP or CERT</li>
+<li>Use secure frameworks and libraries: active security support, for example in cryptography , do not reinvent the wheel</li>
+<li><i><b>To comply with the EU-CRA,  products cannot contain known exploitable vulnerabilities at release. </b></i>  </li>
+<li>Incorporate static and dynamic analisys tools</li>
+<li>Tap into vulnerability databases and intel feeds</li>
+<li>The EU-CRA specifically requires to 
+  <b>eliminate insecure default settings and hard-coded credentials</b></li>
+</ul>
+
+<p>
+Never embed credentials in your code. Use secure vaults.<br>
+Enforce unique passwords<br>
+Minimize attack surface.<br>
+Integrate continuous testing for security into the pipelines.<br>
+</p>
+
+Perform a GAP analysis
+<h3>Reduce product vulnerabilities</h3>
+<b>Vulnerability</b> exposure point or weakness in SW, HW, or humans that can be exploited by cybercriminals to get unauthorized access, steal data or disrupt operations.<br>
+
+Use vulnerability scanners.<br>
+
+<h3>Regular security updates</h3>
+Create a security updates policy<br>
+
+<hr>
+
+<h1>TODO  </h1>
+<ul>
+  <li>Check the MITRE and STRIDE threat modeling frameworks</li>  
+</ul>
+<h1>Links</h1>
+<ul>
+<li> <a target="_blank" href="https://digital-strategy.ec.europa.eu/en/policies/cybersecurity-act">EU Cybersecurity Act (ENISA)</a> </li>
+
+</ul>
+
+<h4>Details</h4>
+
+<h5>Notes</h5>
+
+</div>
+</main>
+</body>
+</html>
