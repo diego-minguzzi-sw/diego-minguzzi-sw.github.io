@@ -16,108 +16,28 @@
 </head>
 
 <body>
-<h1>. LangChain Academy</h1>
+<h1>. LCA - LangChain Academy</h1>
+<h2>. LCA </h2>
 
 <ul>
-<li> <a target="_blank" href="https://docs.langchain.com/oss/python/integrations/chat">Model Providers available in LangChain</a><br>
-  </li>
-<li> <a target="_blank" href="https://mcp.so/">Awesome MCP servers and clients</a><br>
-  </li>  
-    
+<li> <a target="_blank" href="https://academy.langchain.com/courses/take/langchain-essentials-python">LangChain essentials - Python</a><br>
+  Completed up to <a target="_blank" href="https://academy.langchain.com/courses/take/langchain-essentials-python/pdfs/69449271-course-slides">here</a> . 
+  </li>    
 </ul>
 
-model_provider=ModelProvider, model=Model
 
-<h1>. LangChain</h1>
-<h2>.. Generative AI with LangChain - Build large language model -- B Auffarth  2024</h2>
-361 pages; read up to page: 73
 
-<h2>.. Concepts</h2>
-<h3>... Chains</h3>
-Compose modular components into reusable pipelines.<br>
-Router chains can decide which tool to use.<br>
-Break down a workflow into logical steps.<br>
-<i>Chains are stateless.</i><br>
-<b>Callbacks</b> monitor chains.<br>
-<p/>
-<h3>... Agents</h3>
-An agent is an autonomous software entity that is capable of taking actions to accomplish goals and tasks.<br>
-Agents orchestrate chains, while chains are low-level modules; chains orchestrate modules.<br>
-Agents observe the environment,  decide which chain to execute, run the chain and repeat.<br>
-<i>Agents are stateful.</i> (later, the book says that agents are statelss). <br>
-<p/>
-<h3>... Tools</h3>
-Tools are functions that agents call to take real-world actions.<br>
-Allow the integration of external services like databases and API(s).<br>
-<p/>
-<h3>... Memory</h3>
-Memory: persisting state between executions of agents and chains.<br>
-There are purpose-built memory server like: Rememberall and Motorhead that offer conversational contexts.<br>
-<p/>
-
-It is possible to create an API server with langserve. The API has an embedded playground, accessible, for example at:<br>
-<a target="_parent" href="http://localhost:8000/chain/playground/">http://localhost:8000/chain/playground/</a><br>
-
-<hr>
-
-<h2>Ollama</h2>
-<a target="_blank" href="https://github.com/ollama/ollama">https://github.com/ollama/ollama</a>
-
-<p/>
-<a target="_blank" href="https://python.langchain.com/docs/how_to/local_llms/">langChain: How to use Local LLMs</a><br>
-<a target="_blank" href="https://huggingface.co/TheBloke/Llama-2-13B-GGML/blob/main/llama-2-13b.ggmlv3.q4_0.bin">Quantized model:</a>
-https://huggingface.co/TheBloke/Llama-2-13B-GGML/blob/main/llama-2-13b.ggmlv3.q4_0.bin<br>
-<p/>
-
-Page on LLama.CPP
-<a target="_blank" href="https://github.com/ggerganov/llama.cpp">https://github.com/ggerganov/llama.cpp</a><br>
-<p/>
-
-HF Space Page to quantize a model on HuggingFace:
-<a target="_blank" href="https://huggingface.co/spaces/ggml-org/gguf-my-repo">https://huggingface.co/spaces/ggml-org/gguf-my-repo</a><br>
-Note: you have to login with your account, the Space creates a repo under your HF account.<br>
-<p/>
-
-<b>Instructions adapted from</b>:<br>
-<a target="_blank" href="https://python.langchain.com/docs/how_to/local_llms/#llamacpp">https://python.langchain.com/docs/how_to/local_llms/#llamacpp</a>
-<p/>
-
-How to install ancd compile Llama.CPP for NVidia
-<div class="source_code">
-<pre>
-export CMAKE_ARGS="-DGGML_CUDA=on"
-export FORCE_CMAKE=1
-export CMAKE_ARGS="-DGGML_CUDA=on"
-pip install --upgrade -v llama-cpp-python
-</pre>
-</div>
 
 
 <hr>
 
 <h1>. References</h1>
 <ul>
-  <li><a target="_blank" href="https://microsoft.github.io/autogen/">AutoGen by Microsoft</a></li>
-  <li><a target="_blank" href="https://python.langchain.com/">LangChain home page</a></li>
-  <li> LangChain
+  <li>LangChain
     <ul>
-    <li><a target="_blank" href="https://python.langchain.com/docs/tutorials/llm_chain/#installation"></a>Installation</li>
-    <li><a target="_blank" href="https://smith.langchain.com/hub">LangChain Hub</a></li>
-    <li><a target="_blank" href="https://api.python.langchain.com/">Python API reference</a></li>
-
-    <li><a target="_blank" href=""></a></li>
+    <li><a target="_blank" href="https://docs.langchain.com/oss/python/langchain/overview">LangChain - Python</a></li>
     </ul>
-  </li>
-  <li> Operational Flow on top of LLM
-    <ul>
-    <li><a target="_blank" href="https://flowiseai.com/">Flowise AI</a></li>
-    <li><a target="_blank" href="https://www.langflow.org/">LangFlow</a></li>
-    <li><a target="_blank" href=""></a></li>
-    </ul>
-  </li>
-
-
-</ul>
+</ul>    
 
 
 <div class="source_code">
