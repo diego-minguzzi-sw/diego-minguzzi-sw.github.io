@@ -21,12 +21,21 @@
 
 <ul>
 <li> <a target="_blank" href="https://academy.langchain.com/courses/take/langchain-essentials-python">LangChain essentials - Python</a><br>
-  Completed up to <a target="_blank" href="https://academy.langchain.com/courses/take/langchain-essentials-python/lessons/69388314-lesson-3-streaming">here</a> . 
+  Completed up to lection 6 <a target="_blank" href="https://academy.langchain.com/courses/take/langchain-essentials-python/lessons/69388314-lesson-3-streaming">here</a> . 
   </li>    
 </ul>
 
 Messages are the circulation system of the agent. System Message, Human, AI Message, Tool Message.<br>
 Messages are not passed, from node to node, they are stored in a scratchpad and shared between nodes.<br>
+
+<b>Launch LangGraph Studio</b>: to run LangGraph Studio , run:
+<code>
+<pre>
+  langgraph dev 
+</pre>
+</code>
+
+from a studio directory.
 
 
 
@@ -41,6 +50,25 @@ Messages are not passed, from node to node, they are stored in a scratchpad and 
     </ul>
 </ul>    
 
+<b><i>An Agent is a control flow defined by an LLM</i></b>.<br>
+<p>
+Contrast Agent to fixed control flow.  The amount of control is a dial: low for routing control flows (choose between a few paths), high for fully autonomous agents.<br>
+Practical challenges.  Simple control flow is more reliable, the more automonomy the less predictability and reliability you get.<br>
+LangGraph helps you increase both autonomy and reliability. It bends the reiability curve.<br>
+</p>
+
+<p>
+In certain applications the developer wants to specify parts of the workflow, but also inject an LM that arbitrarily controls part of the control flow.<br>
+LangGraph expresses custom control flows as graphs: nodes and edges.<br>
+LangGraph pillars: persistence, streaming, human in the loop, controllability features.
+<br>
+There is LangGraph Studio, LG plays well with LangChain.<br>
+</p>
+
+Once the lang graph is completed, it is possible to run locally the agent: it opens a port where it can serve requersts.<br>
+It is possible to issue requests using <code>langgraph_sdk</code>
+
+In Module 2 : Lesson 1 : Is it possible to set the state as a DataClass.<br>
 
 <div class="source_code">
 <pre>
